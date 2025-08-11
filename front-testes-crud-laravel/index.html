@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Testes CRUDS</title>
+    </head>
+    <body>
+
+        <div style="display: flex; gap: 20px;">
+            <div style="flex: 1;">
+                <h2>Registro</h2>
+                <form>
+                    <table>
+                        <tr>
+                            <td><label for="txtNomeReg">Nome:</label></td>
+                            <td><input id="txtNomeReg"/></td>
+                        </tr>
+                        <tr>
+                            <td><label for="txtEmailReg">E-mail:</label></td>
+                            <td><input id="txtEmailReg"/></td>
+                        </tr>
+                        <tr>
+                            <td><label for="txtSenhaReg">Senha:</label></td>
+                            <td><input id="txtSenhaReg" type="password"/></td>
+                        </tr>
+                    </table>
+                </form>
+                <button id="btnRegistrar">Registrar</button>
+            </div>
+            <div style="flex: 1;">
+                <h2>Login</h2>
+                <form>
+                    <table>
+                        <tr>
+                            <td><label for="txtEmailLog">E-mail:</label></td>
+                            <td><input id="txtEmailLog" value="teste@gmail.com"/></td>
+                        </tr>
+                        <tr>
+                            <td><label for="txtSenhaLog">Senha:</label></td>
+                            <td><input id="txtSenhaLog" type="password" value="123456"/></td>
+                        </tr>
+                    </table>
+                </form>
+                <button id="btnEntrar">Entrar</button>
+            </div>
+        </div>
+
+        <div style="display: flex; gap: 20px;">
+            <div style="flex: 1;">
+                <h2>Cadastro de Estados</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Id</th>
+                            <th>Nome</th>
+                            <th>Sigla</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbodyEstados"></tbody>
+                </table>
+                <form id="formEstado">
+                    <table>
+                        <tr>
+                            <td><label for="txtNomeEstado">Nome:</label></td>
+                            <td><input id="txtNomeEstado"/></td>
+                        </tr>
+                        <tr>
+                            <td><label for="txtSiglaEstado">Sigla:</label></td>
+                            <td><input id="txtSiglaEstado"/></td>
+                        </tr>
+                    </table>
+                </form>
+                <button id="btnSalvarEstado">Salvar</button>
+                <button id="btnExcluirEstado">Excluir</button>
+                <button id="btnCancelarEstado">Cancelar</button>
+            </div>
+            <div style="flex: 1;">
+                <h2>Cadastro de Cidades</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Id</th>
+                            <th>Nome</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbodyCidades"></tbody>
+                </table>
+                <form id="formCidade">
+                    <table>
+                        <tr>
+                            <td><label for="txtNomeCidade">Nome:</label></td>
+                            <td><input id="txtNomeCidade"/></td>
+                        </tr>
+                        <tr>
+                            <td><label for="selEstadoCidade">Estado:</label></td>
+                            <td><select id="selEstadoCidade"/></td>
+                        </tr>
+                    </table>
+                </form>
+                <button id="btnSalvarCidade">Salvar</button>
+                <button id="btnExcluirCidade">Excluir</button>
+                <button id="btnCancelarCidade">Cancelar</button>
+            </div>
+            <div style="flex: 1;">
+                <h2>Cadastro de Clientes</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Id</th>
+                            <th>Nome</th>
+                            <th>Sobrenome</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbodyClientes"></tbody>
+                </table>
+                <form id="formCliente">
+                    <table>
+                        <tr>
+                            <td><label for="txtNomeCliente">Nome:</label></td>
+                            <td><input id="txtNomeCliente"/></td>
+                        </tr>
+                        <tr>
+                            <td><label for="txtSobrenomeCliente">Sobrenome:</label></td>
+                            <td><input id="txtSobrenomeCliente"/></td>
+                        </tr>
+                        <tr>
+                            <td><label for="txtDataNascCliente">Data de Nascimento:</label></td>
+                            <td><input id="txtDataNascCliente" type="date"/></td>
+                        </tr>
+                        <tr>
+                            <td><label for="txtRuaCliente">Rua:</label></td>
+                            <td><input id="txtRuaCliente"/></td>
+                        </tr>
+                        <tr>
+                            <td><label for="txtNumeroCliente">Número:</label></td>
+                            <td><input id="txtNumeroCliente"/></td>
+                        </tr>
+                        <tr>
+                            <td><label for="txtBairroCliente">Bairro:</label></td>
+                            <td><input id="txtBairroCliente"/></td>
+                        </tr>
+                        <tr>
+                            <td><label for="txtCepCliente">CEP:</label></td>
+                            <td><input id="txtCepCliente"/></td>
+                        </tr>
+                        <tr>
+                            <td><label for="selCidadeCliente">Cidade:</label></td>
+                            <td><select id="selCidadeCliente"/></td>
+                        </tr>
+                    </table>
+                </form>
+                <button id="btnSalvarCliente">Salvar</button>
+                <button id="btnExcluirCliente">Excluir</button>
+                <button id="btnCancelarCliente">Cancelar</button>
+            </div>
+        </div>
+        
+
+        <script src="scripts/app.js" type="module"></script>
+    </body>
+</html>

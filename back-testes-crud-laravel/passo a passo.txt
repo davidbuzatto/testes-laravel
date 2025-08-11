@@ -1,0 +1,57 @@
+criar o projeto:
+composer create-project laravel/laravel testes-crud-laravel
+
+acessar o diretório:
+cd testes-crud-laravel
+
+configurar o arquivo de ambiente:
+ajustar informações básicas e conexão com o banco de dados
+cuidado que algumas informações estão comentadas!
+copiar o conteúdo de .env.example para .env
+a chave da aplicação será gerada no próximo passo
+
+gerar chave
+php artisan key:generate
+
+criar o banco de dados
+
+instalar dependências:
+php artisan install:api
+
+iniciar o servidor para teste:
+php artisan serve
+
+parar o servidor (verificar se está tudo ok)
+
+instalar dependências jwt:
+composer require tymon/jwt-auth
+
+publicar o arquivo de configuração do jwt:
+php artisan vendor:publish --provider="Tymon\JWTAuth\Providers\LaravelServiceProvider"
+
+gerar a chave secreta do jwt
+php artisan jwt:secret
+
+configur o guard de autenticação
+ajustar no config/auth.php o seguinte
+
+'guards' => [
+    'web' => [
+        'driver' => 'session',
+        'provider' => 'users',
+    ],
+
+    'api' => [
+        'driver' => 'jwt',
+        'provider' => 'users',
+    ],
+],
+
+
+atualizar o model User
+
+testar a configuração:
+php artisan config:cache
+
+testar a aplicação
+php artisan serve
