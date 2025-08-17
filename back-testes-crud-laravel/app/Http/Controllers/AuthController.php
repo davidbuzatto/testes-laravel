@@ -69,7 +69,20 @@ class AuthController extends Controller
 
     public function logout()
     {
-        JWTAuth::invalidate(JWTAuth::getToken());
-        return response()->json(['message' => 'Logout realizado com sucesso']);
+        try {
+
+            JWTAuth::invalidate(JWTAuth::getToken());
+
+            //error_log( "logout" );
+
+            return response()->json([
+                'message' => 'Logout realizado com sucesso'
+            ], 200 );
+
+        } catch ( JWTException $e ) {
+            return response()->json([
+                'error' => 'Erro ao fazer logout'
+            ], 500 );
+        }
     }
 }

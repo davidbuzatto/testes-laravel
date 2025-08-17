@@ -1,42 +1,54 @@
-import * as Utils from "./utils.js";
+import { ContainerUtizadoError } from "../erros/ContainerUtizadoError.js";
 
-var _baseUrl;
+import * as Estados from "./estados.js";
+import * as Utils from "../utils.js";
 
-var tbody;
-var form;
-var txtNome;
-var selEstado;
-var btnSalvar;
-var btnExcluir;
-var btnCancelar;
+let _baseUrl;
 
-var selCidadeCliente;
+let tbody;
+let form;
+let txtNome;
+let selEstado;
+let btnSalvar;
+let btnExcluir;
+let btnCancelar;
 
-var objSelecionado;
-var dados;
+let selCidadeCliente;
 
-export function init( baseUrl ) {
+let objSelecionado;
+let dados;
+
+export function iniciar( baseUrl ) {
 
     _baseUrl = baseUrl;
 
-    tbody = document.getElementById( "tbodyCidades" );
-    form = document.getElementById( "formCidade" );
-    txtNome = document.getElementById( "txtNomeCidade" );
-    selEstado = document.getElementById( "selEstadoCidade" );
-    btnSalvar = document.getElementById( "btnSalvarCidade" );
-    btnExcluir = document.getElementById( "btnExcluirCidade" );
-    btnCancelar = document.getElementById( "btnCancelarCidade" );
+    Utils.carregar( "divCidades", "cidades.html" ).then( () => {
+        
+        tbody = document.getElementById( "tbodyCidades" );
+        form = document.getElementById( "formCidade" );
+        txtNome = document.getElementById( "txtNomeCidade" );
+        selEstado = document.getElementById( "selEstadoCidade" );
+        btnSalvar = document.getElementById( "btnSalvarCidade" );
+        btnExcluir = document.getElementById( "btnExcluirCidade" );
+        btnCancelar = document.getElementById( "btnCancelarCidade" );
 
-    selCidadeCliente = document.getElementById( "selCidadeCliente" );
+        Estados.setSelEstadoCidade( selEstado );
 
-    objSelecionado = null;
-    dados = null;
+        objSelecionado = null;
+        dados = null;
 
-    btnSalvar.addEventListener( "click", salvar );
-    btnExcluir.addEventListener( "click", excluir );
-    btnCancelar.addEventListener( "click", reset );
+        btnSalvar.addEventListener( "click", salvar );
+        btnExcluir.addEventListener( "click", excluir );
+        btnCancelar.addEventListener( "click", reset );
 
-    carregar();
+        carregar();
+        Utils.carregarSelect( `${_baseUrl}/estados`, selEstado, { id: "id", label: "nome"} );
+
+    }).catch( error => {
+        if ( !( error instanceof ContainerUtizadoError ) ) {
+            console.log( error );
+        }   
+    });
 
 }
 
@@ -53,7 +65,10 @@ async function carregar() {
     if ( response.ok ) {
         
         tbody.innerHTML = "";
-        selCidadeCliente.innerHTML = "";
+
+        if ( selCidadeCliente ) {
+            selCidadeCliente.innerHTML = "";
+        }
 
         dados = data;
 
@@ -74,7 +89,9 @@ async function carregar() {
 
             tbody.append( linha );
 
-            selCidadeCliente.append( Utils.criarOption( cidade.id, cidade.nome ) );
+            if ( selCidadeCliente ) {
+                selCidadeCliente.append( Utils.criarOption( cidade.id, cidade.nome ) );
+            }
 
         });
 
@@ -149,4 +166,8 @@ async function excluir( event ) {
 function reset( event ) {
     objSelecionado = null;
     form.reset();
+}
+
+export function setSelCidadeCliente( novoSelect ) {
+    selCidadeCliente = novoSelect;
 }

@@ -1,51 +1,65 @@
-import * as Utils from "./utils.js";
+import { ContainerUtizadoError } from "../erros/ContainerUtizadoError.js";
 
-var _baseUrl;
+import * as Cidades from "./cidades.js";
+import * as Utils from "../utils.js";
 
-var tbody;
-var form;
-var txtNome;
-var txtSobrenome;
-var txtDataNasc;
-var txtRua;
-var txtNumero;
-var txtBairro;
-var txtCep;
-var selCidade;
-var btnSalvar;
-var btnExcluir;
-var btnCancelar;
+let _baseUrl;
 
-var objSelecionado;
-var dados;
+let tbody;
+let form;
+let txtNome;
+let txtSobrenome;
+let txtDataNasc;
+let txtRua;
+let txtNumero;
+let txtBairro;
+let txtCep;
+let selCidade;
+let btnSalvar;
+let btnExcluir;
+let btnCancelar;
 
-export function init( baseUrl ) {
+let objSelecionado;
+let dados;
+
+export function iniciar( baseUrl ) {
 
     _baseUrl = baseUrl;
 
-    tbody = document.getElementById( "tbodyClientes" );
-    form = document.getElementById( "formCliente" );
-    txtNome = document.getElementById( "txtNomeCliente" );
-    txtSobrenome = document.getElementById( "txtSobrenomeCliente" );
-    txtDataNasc = document.getElementById( "txtDataNascCliente" );
-    txtRua = document.getElementById( "txtRuaCliente" );
-    txtNumero = document.getElementById( "txtNumeroCliente" );
-    txtBairro = document.getElementById( "txtBairroCliente" );
-    txtCep = document.getElementById( "txtCepCliente" );
-    selCidade = document.getElementById( "selCidadeCliente" );
-    
-    btnSalvar = document.getElementById( "btnSalvarCliente" );
-    btnExcluir = document.getElementById( "btnExcluirCliente" );
-    btnCancelar = document.getElementById( "btnCancelarCliente" );
+    Utils.carregar( "divClientes", "clientes.html" ).then( () => {
+        
+        tbody = document.getElementById( "tbodyClientes" );
+        form = document.getElementById( "formCliente" );
+        txtNome = document.getElementById( "txtNomeCliente" );
+        txtSobrenome = document.getElementById( "txtSobrenomeCliente" );
+        txtDataNasc = document.getElementById( "txtDataNascCliente" );
+        txtRua = document.getElementById( "txtRuaCliente" );
+        txtNumero = document.getElementById( "txtNumeroCliente" );
+        txtBairro = document.getElementById( "txtBairroCliente" );
+        txtCep = document.getElementById( "txtCepCliente" );
+        selCidade = document.getElementById( "selCidadeCliente" );
+        
+        Cidades.setSelCidadeCliente( selCidade );
 
-    objSelecionado = null;
-    dados = null;
+        btnSalvar = document.getElementById( "btnSalvarCliente" );
+        btnExcluir = document.getElementById( "btnExcluirCliente" );
+        btnCancelar = document.getElementById( "btnCancelarCliente" );
 
-    btnSalvar.addEventListener( "click", salvar );
-    btnExcluir.addEventListener( "click", excluir );
-    btnCancelar.addEventListener( "click", reset );
+        objSelecionado = null;
+        dados = null;
 
-    carregar();
+        btnSalvar.addEventListener( "click", salvar );
+        btnExcluir.addEventListener( "click", excluir );
+        btnCancelar.addEventListener( "click", reset );
+
+        carregar();
+        Utils.carregarSelect( `${_baseUrl}/cidades`, selCidade, { id: "id", label: "nome"} );
+
+    }).catch( error => {
+        if ( !( error instanceof ContainerUtizadoError ) ) {
+            console.log( error );
+        }   
+    });
 
 }
 

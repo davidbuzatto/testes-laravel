@@ -21,4 +21,5 @@ Route::middleware('jwt.auth')->group(function () {
     Route::apiResource( 'estados', EstadoController::class );
     Route::apiResource( 'cidades', CidadeController::class );
     Route::apiResource( 'clientes', ClienteController::class );
+    
 });
