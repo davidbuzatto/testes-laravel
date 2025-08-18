@@ -82,7 +82,7 @@ export function esconderFilhos( id ) {
 
     const container = document.getElementById( id );
 
-    Array.from( container.children ).forEach(element => {
+    Array.from( container.children ).forEach( element => {
         element.style.display = "none";
     });
 

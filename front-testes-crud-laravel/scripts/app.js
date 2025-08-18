@@ -13,7 +13,6 @@ let _baseUrl;
 let btnMenuEstados;
 let btnMenuCidades;
 let btnMenuClientes;
-let btnMenuLogout;
 
 function iniciar( baseUrl ) {
 

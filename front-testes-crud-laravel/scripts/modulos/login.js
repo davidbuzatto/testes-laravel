@@ -84,8 +84,16 @@ async function executarLogout() {
         localStorage.removeItem( "token" );
         Utils.esconder( "divMenu" );
         Utils.esconderMostrar( "divPrincipal", "divLogin" );
+        limparDivsModulos();
     } else { 
         console.log( "erro: " + JSON.stringify( data ) );
     }
 
+}
+
+function limparDivsModulos() {
+    document.querySelectorAll( ".conteudo" ).forEach( div => {
+        div.innerHTML = "";
+        delete div.dataset.usado;
+    });
 }
