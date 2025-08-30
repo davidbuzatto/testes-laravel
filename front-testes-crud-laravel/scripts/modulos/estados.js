@@ -6,7 +6,7 @@ let _baseUrl;
 let tbody;
 let form;
 let txtNome;
-let txtSiglaEstado;
+let txtSigla;
 let btnSalvar;
 let btnExcluir;
 let btnCancelar;
@@ -25,7 +25,7 @@ export function iniciar( baseUrl ) {
         tbody = document.getElementById( "tbodyEstados" );
         form = document.getElementById( "formEstado" );
         txtNome = document.getElementById( "txtNomeEstado" );
-        txtSiglaEstado = document.getElementById( "txtSiglaEstado" );
+        txtSigla = document.getElementById( "txtSiglaEstado" );
         btnSalvar = document.getElementById( "btnSalvarEstado" );
         btnExcluir = document.getElementById( "btnExcluirEstado" );
         btnCancelar = document.getElementById( "btnCancelarEstado" );
@@ -79,7 +79,7 @@ async function carregar() {
             linha.addEventListener( "click", ( event ) => {
                 objSelecionado = dados[event.target.parentElement.dataset.indice];
                 txtNome.value = objSelecionado.nome;
-                txtSiglaEstado.value = objSelecionado.sigla;
+                txtSigla.value = objSelecionado.sigla;
             });
 
             tbody.append( linha );
@@ -106,12 +106,12 @@ async function salvar( event ) {
         metodo = "POST";
         obj = {
             nome: txtNome.value,
-            sigla: txtSiglaEstado.value
+            sigla: txtSigla.value
         };
     } else {
         metodo = "PUT";
         obj.nome = txtNome.value;
-        obj.sigla = txtSiglaEstado.value;
+        obj.sigla = txtSigla.value;
         url += `/${obj.id}`;
     }
 
